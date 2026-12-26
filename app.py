@@ -422,7 +422,7 @@ st.markdown(
     """
 | Annahme | Was hier gilt, wenn sie nicht stimmt |
 |---|---|
-| Die Modellform ist richtig, nur zwei Zahlen sind unbekannt | Nicht gemessen. Aus der Literatur: Ein zu einfaches lineares Modell kann mit minimalem Experimentieren unter recht allgemeinen Bedingungen nahezu zum Optimum führen (Besbes und Zeevi). |
+| Die Modellform ist richtig, nur zwei Zahlen sind unbekannt | Nicht gemessen. Aus der Literatur: Bei gleichbleibender Nachfrage kann schon eine Gerade als Modell, an die neuesten Daten angepasst und mit gezieltem Ausprobieren, unter einer Bedingung an die Nachfragekurve zum erlösbesten Preis führen (Besbes und Zeevi, Theorem 1). |
 | Die Nachfrage bleibt gleich | Nicht gemessen. |
 | Nichtbuchungen sind sichtbar | Nicht gemessen. Wer nur Buchungen sieht, kann eine Nichtbuchung nicht von einer ausgebliebenen Anfrage unterscheiden; ist die Anfragewahrscheinlichkeit unbekannt, muss sie mitgeschätzt werden. |
 | Die Anfragewahrscheinlichkeit ist bekannt | Nicht gemessen. |
@@ -487,12 +487,11 @@ $$\frac{\mathrm{cov}(p, D)}{\mathrm{var}(p)} = -b\,\Bigl(1 - \frac{2 R^2}{\kappa
 (Standardrechnung zur ausgelassenen Variablen, hier selbst hergeleitet; für κ = 0 ist die Steigung −b). Die Gerade steigt, wenn $R^2 > \kappa/2$. Ein gelostes ±δ kostet je Periode $b\,\delta^2$.
 
 **Literatur** (in Klammern: was davon gelesen wurde)
-* A. den Boer, Dissertation, VU Amsterdam 2013, Proposition 3.1: Bei linearer erwarteter Nachfrage ohne Bestandsgrenze konvergiert der gierige Preis mit **positiver** Wahrscheinlichkeit nicht zum optimalen (Teile).
-* A. den Boer und B. Zwart, Management Science 60(3), 2014, 770–783: kleine erzwungene Abstände zum Durchschnittspreis machen das Verfahren konsistent, ohne Bestandsgrenze (Kurzfassung). Diese Regel ist hier nicht nachgebaut: Die Demo verschiebt jede Abfahrt die ganze Regel abwechselnd um ±κ·s^(−1/4); die gemessenen Kosten gelten für diese Verschiebung.
-* A. den Boer und B. Zwart, Dynamic pricing and learning with finite inventories, Operations Research 63(4), 2015, 965–978: Bei endlichem Bestand über viele Saisons erreicht gieriges Preissetzen **mit einer kleinen Änderung** ein Regret der Ordnung log² (Abstract und Einleitung). Diese Änderung ist hier nicht nachgebaut; die App zeigt die gierige Regel und eine eigene Verschiebung (Experiment 3).
-* O. Besbes und A. Zeevi, On the (surprising) sufficiency of linear models for dynamic pricing with demand learning, Management Science 61(4), 2015, 723–739 (Teile der Arbeitsfassung).
-* D. Bertsimas und N. Kallus, arXiv:1605.02347: Aus Preis und Absatz allein ist der beste Preis nicht bestimmbar, auch wenn ein lineares Modell perfekt passt (Einleitung, Beispiel 1, Satz 1).
-* M. Nambiar, D. Simchi-Levi, H. Wang, Management Science 65, 2019: zufällige Preisstöße gegen die Kopplung bei falschem Modell (nur Suchtreffer, nicht gelesen).
+* A. den Boer, Dissertation, VU Amsterdam 2013, Proposition 3.1: Bei normalverteilter Nachfrage mit fester Streuung, linearer erwarteter Nachfrage, einem festen Preisintervall und ohne Bestandsgrenze konvergiert der gierige Preis mit **positiver**, womöglich sehr kleiner Wahrscheinlichkeit nicht zum optimalen (gelesen: Abschnitt 3.3.1).
+* A. den Boer und B. Zwart, Management Science 60(3), 2014, 770–783: eine langsam schrumpfende Sperrzone um den bisherigen Durchschnittspreis macht das Verfahren für eine große Klasse von Nachfragemodellen stark konsistent, ohne Bestandsgrenze (gelesen: Abschnitte 1 und 3, Proposition 3 und Theorem 1). Diese Regel ist hier nicht nachgebaut: Die Demo verschiebt jede Abfahrt die ganze Regel abwechselnd um ±κ·s^(−1/4); die gemessenen Kosten gelten für diese Verschiebung.
+* A. den Boer und B. Zwart, Dynamic pricing and learning with finite inventories, Operations Research 63(4), 2015, 965–978: Bei endlichem Bestand C, Saisons aus S Perioden mit 1 < C < S und richtiger Modellform erreicht gieriges Preissetzen **mit einer kleinen Änderung** (fehlt es an Preisstreuung, wird in bestimmten Zuständen vom gierigen Preis abgewichen) ein Regret von höchstens der Ordnung log² der Saisonzahl (gelesen: Einleitung und Abschnitt 3, Theorem 2). Diese Änderung ist hier nicht nachgebaut; die App zeigt die gierige Regel und eine eigene Verschiebung (Experiment 3).
+* O. Besbes und A. Zeevi, On the (surprising) sufficiency of linear models for dynamic pricing with demand learning, Management Science 61(4), 2015, 723–739: Bei gleichbleibender Nachfrage führt ein Verfahren, das eine Gerade an die jeweils neuesten Daten anpasst und dabei in passend abgestimmtem Maß gezielt ausprobiert, unter einer Bedingung an die Nachfragekurve zum erlösbesten Preis, auch wenn die wahre Kurve keine Gerade ist (gelesen: Arbeitsfassung 2012-3, Abschnitte 1 bis 3, Theoreme 1 und 2).
+* D. Bertsimas und N. Kallus, arXiv:1605.02347: Aus beobachteten Preisen und Absätzen allein ist der beste Preis im Allgemeinen nicht bestimmbar, auch wenn ein lineares Modell die Daten perfekt beschreibt (gelesen: Einleitung, Beispiel 1, Theorem 1).
         """
     )
 
