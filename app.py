@@ -106,6 +106,19 @@ Weiter unten: vier Experimente (**🔬**), **🚧 Wo die Annahmen enden**, die A
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/preise-lernen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Dieselbe Fahrt eines Schiffs findet immer wieder statt, und niemand weiß, wie die Kunden auf den Preis reagieren. Man schätzt das aus den eigenen Buchungen und verlangt jedes Mal den Preis, der danach am besten aussieht. Fachleute nennen das **gieriges Preissetzen**.
+
+Der Haken: Neue Beobachtungen gibt es nur zu den Preisen, die man verlangt. So kann sich ein falscher Preis festsetzen. Die Demo zählt, wie oft das passiert und was es kostet. Sie zeigt auch, was knappe Plätze und **absichtliches Experimentieren** daran ändern, und warum alte Preise täuschen können, wenn sie an etwas hingen, das in den Daten fehlt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/preise-lernen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert gieriges Preislernen", expanded=True):
     st.markdown(
         f"""
@@ -423,6 +436,28 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(ANNAHMEN_MARKDOWN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/preise-lernen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Abfahrt mit $C$ Slots, die immer wieder stattfindet;die Buchungswahrscheinlichkeit $q_{\alpha,\beta}(p)$ hängt vom Preis ab, ihre beiden Zahlen sind unbekannt. Gesucht ist vor jeder Abfahrt eine Preisregel, und gemessen wird, wie weit die gelernte Regel hinter der besten bei bekannter Nachfrage liegt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C$, $T$, $\lambda$ | Slots je Abfahrt, Perioden je Abfahrt, Anfragewahrscheinlichkeit je Periode |
+| $p$ | Preis |
+| $q_{\alpha,\beta}(p)$ | Wahrscheinlichkeit, dass eine Anfrage zum Preis p bucht; α ist das Niveau, β die Preisempfindlichkeit |
+| $n_p$, $k_p$ | Zahl der Anfragen und der Buchungen beim Preis p |
+| $\hat q(p)$ | geschätzte Wahrscheinlichkeit, in einer Periode zum Preis p zu verkaufen |
+| $V_t(x)$ | erwarteter Erlös mit t restlichen Perioden und x freien Slots, nach der Schätzung |
+| $\kappa$ | Stärke des Experimentierens; in Experiment 4 dagegen die Stärke, mit der der alte Preis dem Signal folgte |
+| $s$ | Nummer der Abfahrt; in Experiment 4 dagegen das unbeobachtete Nachfragesignal |
+| $D$, $a$, $b$ | Experiment 4: Absatz, Niveau und Preiswirkung der linearen Nachfrage |
+| $R^2$ | Experiment 4: Anteil der Preisvarianz, der vom Signal kommt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/preise-lernen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** Eine Abfahrt mit C Slots und T = 20 Perioden, je Periode mit Wahrscheinlichkeit λ = 0,8 eine Anfrage, 46 Preise von 0,5 bis 5,0. Die Anfrage bucht zum Preis p mit Wahrscheinlichkeit
