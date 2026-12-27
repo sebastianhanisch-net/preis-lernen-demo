@@ -439,7 +439,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/preise-lernen-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist eine Abfahrt mit $C$ Slots, die immer wieder stattfindet;die Buchungswahrscheinlichkeit $q_{\alpha,\beta}(p)$ hängt vom Preis ab, ihre beiden Zahlen sind unbekannt. Gesucht ist vor jeder Abfahrt eine Preisregel, und gemessen wird, wie weit die gelernte Regel hinter der besten bei bekannter Nachfrage liegt.
+**Lesehilfe.** Gegeben ist eine Abfahrt mit $C$ Slots, die immer wieder stattfindet; die Buchungswahrscheinlichkeit $q_{\alpha,\beta}(p)$ hängt vom Preis ab, ihre beiden Zahlen sind unbekannt. Gesucht ist vor jeder Abfahrt eine Preisregel, und gemessen wird, wie weit die gelernte Regel hinter der besten bei bekannter Nachfrage liegt.
 
 | Symbol | Bedeutung |
 |---|---|
